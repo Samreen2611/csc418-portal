@@ -53,10 +53,11 @@ def validate(data):
         errors.append("Submission URL is invalid (use http:// or https://).")
     return errors
 
-#making submission.json file
 def create_app(data_file=None):
     app = Flask(__name__)
-    path = data_file or os.environ.get("DATA_FILE", "submissions.json")
+    data_dir = os.environ.get("DATA_DIR", "data")
+    path = data_file or os.path.join(data_dir, "submissions.json")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
 
     def load():
         if not os.path.exists(path):
@@ -92,6 +93,5 @@ def create_app(data_file=None):
 
     return app
 
-
 if __name__ == "__main__":
-    create_app().run(port=5000, debug=True)
+    create_app().run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
