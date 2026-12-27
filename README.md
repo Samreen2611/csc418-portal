@@ -30,3 +30,26 @@ Receiver http://localhost:8000/report par sunta hai aur report `test-report.json
 1. dependencies install
 2. pytest run (junit.xml banta hai; fail hua to step fail)
 3. `ci/send_report.py` report ko receiver ko POST karta hai (pass aur fail dono me)
+
+## Lab Final: Docker and Jenkins
+
+### Dockerfile method
+```
+docker build -t portal:latest .
+docker run -d --name portal-manual -p 5000:5000 -v portal-data:/data portal:latest
+docker run --rm portal:latest python -m pytest -v
+docker rm -f portal-manual
+```
+
+### Compose method
+```
+docker compose up -d --build
+docker compose run --rm test
+docker compose down
+```
+`docker compose down -v` also deletes the data volume.
+
+### Jenkins pipeline
+A push to GitHub triggers the `Jenkinsfile`: build, test with Docker, test with Compose, push to Docker Hub, deploy and health check.
+
+Docker Hub: https://hub.docker.com/r/samm2807/submission-portal
