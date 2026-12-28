@@ -1,4 +1,4 @@
-# Assignment Submission Portal (CSC418 Lab Midterm)
+# Assignment Submission Portal (CSC418 Lab Final)
 
 Flask portal jahan students name, registration number, assignment title aur submission URL submit karte hain.
 Har push par GitHub Actions tests chalata hai aur report local machine par `test-report.json` me save hoti hai.
