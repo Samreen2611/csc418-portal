@@ -43,7 +43,7 @@ def validate(data):
     errors = []
     if not data["name"]:
         errors.append("Name is required.")
-    if not data["reg_no"]:
+    if not  data["reg_no"]:
         errors.append("Registration number is required.")
     if not data["title"]:
         errors.append("Assignment title is required.")
